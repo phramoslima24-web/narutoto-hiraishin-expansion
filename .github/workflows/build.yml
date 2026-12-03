@@ -28,6 +28,7 @@ jobs:
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
             echo "gradle-wrapper.jar ausente: gerando com Gradle 8.1.1"
             mkdir -p /tmp/wrapper-gen
+            touch /tmp/wrapper-gen/settings.gradle
             (cd /tmp/wrapper-gen && gradle wrapper --gradle-version 8.1.1)
             mkdir -p gradle/wrapper
             cp /tmp/wrapper-gen/gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar

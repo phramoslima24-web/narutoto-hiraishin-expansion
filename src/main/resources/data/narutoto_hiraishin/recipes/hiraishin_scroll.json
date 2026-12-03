@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:paper" },
+    { "item": "minecraft:ender_pearl" },
+    { "item": "minecraft:ink_sac" },
+    { "item": "minecraft:glowstone_dust" }
+  ],
+  "result": { "item": "narutoto_hiraishin:hiraishin_scroll", "count": 1 }
+}
