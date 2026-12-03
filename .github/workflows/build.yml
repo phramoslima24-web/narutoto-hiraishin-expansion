@@ -1,0 +1,48 @@
+name: Build Narutoto Hiraishin Expansion
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Gradle 8.1.1 (cache e bootstrap do wrapper)
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+
+      - name: Garantir o Gradle Wrapper (gera o gradle-wrapper.jar se estiver ausente)
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "gradle-wrapper.jar ausente: gerando com Gradle 8.1.1"
+            mkdir -p /tmp/wrapper-gen
+            (cd /tmp/wrapper-gen && gradle wrapper --gradle-version 8.1.1)
+            mkdir -p gradle/wrapper
+            cp /tmp/wrapper-gen/gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
+          fi
+          chmod +x gradlew
+
+      - name: Preparar ambiente Forge 1.20.1 (baixa Minecraft/Forge e aplica mappings)
+        run: ./gradlew --no-daemon --console=plain classes
+
+      - name: Compilar (./gradlew build)
+        run: ./gradlew --no-daemon --console=plain build
+
+      - name: Publicar o JAR como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: narutoto-hiraishin-expansion
+          path: build/libs/*.jar
+          if-no-files-found: error
