@@ -8,8 +8,8 @@ ModId: `narutoto_hiraishin` · pacote Java: `com.narutotoaddon.hiraishin`
 ## O que o addon faz
 | Recurso | Descrição |
 |---|---|
-| Hiraishin Nível 1 | Teleporte para **kunais fincadas** e **blocos marcados** (alcance 64, 100 chakra, recarga 3 s) |
-| Hiraishin Nível 2 | Teleporte rápido (alcance 160, 60 chakra, recarga 0,5 s), pode **marcar inimigos** e teleportar até eles chegando **atrás** do alvo com um golpe de kunai (6 de dano) |
+| Hiraishin Nível 1 | Teleporte para **kunais fincadas** e **blocos marcados** (sem limite de distância, 100 chakra, recarga 3 s) |
+| Hiraishin Nível 2 | Teleporte rápido (sem limite de distância, 60 chakra, recarga 0,5 s), pode **marcar inimigos** e teleportar até eles chegando **atrás** do alvo com um golpe de kunai (6 de dano) |
 | Marcação | Mire e aperte a tecla: marca bloco (Nv.1) ou criatura (Nv.2). Kunais fincadas se marcam sozinhas. Até 8 marcas |
 | Hiraishin: Dorai | Barreira espaço-temporal esférica (raio 5, 8 s, 500 chakra, recarga 30 s): expulsa hostis, reflete projéteis, anula dano vindo de fora. Dono/aliados/pets passam |
 | Visual/som | Clarão e rastro amarelos, partículas; reaproveita o som `narutoto:hiraishin` e a partícula `narutoto:flash` do Narutoto quando existem |
@@ -58,7 +58,7 @@ src/main/resources/  mods.toml, pack.mcmeta, lang (pt_br/en_us), modelos, textur
 ## Segurança / anti-exploit
 * Toda a lógica é **server-side**; o cliente só envia pedidos (com limitação de pacotes) e recebe estado.
 * Destino sempre validado: chunk carregado, chão sólido, sem lava/fogo/cacto/líquido/teia, espaço livre, dentro da borda do mundo. Sem espaço seguro = não teleporta e **não gasta chakra**.
-* Marcar outros jogadores vem **desativado** (evita teleporte não consentido). Outra dimensão desativada por padrão.
+* Marcar outros jogadores vem **desativado** (evita teleporte não consentido). Outra dimensão liberada por padrão (`allowCrossDimension`).
 * Botões do Manual só funcionam com o Manual na mão **e** (por padrão) em Criativo/op; o kit **completa** até a quantidade-alvo e nunca dropa itens (sem duplicação por spam).
 * Progressão salva no NBT do jogador e copiada na morte; sincronizada ao logar/respawnar/trocar de dimensão.
 

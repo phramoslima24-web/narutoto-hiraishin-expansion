@@ -14,10 +14,8 @@ public final class HiraishinConfig {
 
     public static final ForgeConfigSpec.IntValue L1_COST;
     public static final ForgeConfigSpec.IntValue L1_COOLDOWN;
-    public static final ForgeConfigSpec.IntValue L1_RANGE;
     public static final ForgeConfigSpec.IntValue L2_COST;
     public static final ForgeConfigSpec.IntValue L2_COOLDOWN;
-    public static final ForgeConfigSpec.IntValue L2_RANGE;
     public static final ForgeConfigSpec.DoubleValue STRIKE_DAMAGE;
     public static final ForgeConfigSpec.BooleanValue CROSS_DIMENSION;
 
@@ -51,14 +49,12 @@ public final class HiraishinConfig {
         b.comment("Teletransporte").push("teleport");
         L1_COST = b.comment("Chakra por teleporte (Nivel 1)").defineInRange("level1Cost", 100, 0, 5000);
         L1_COOLDOWN = b.comment("Recarga em ticks (Nivel 1). 20 ticks = 1 s").defineInRange("level1CooldownTicks", 60, 0, 12000);
-        L1_RANGE = b.comment("Alcance maximo em blocos (Nivel 1)").defineInRange("level1Range", 64, 8, 2048);
         L2_COST = b.comment("Chakra por teleporte (Nivel 2)").defineInRange("level2Cost", 60, 0, 5000);
         L2_COOLDOWN = b.comment("Recarga em ticks (Nivel 2)").defineInRange("level2CooldownTicks", 10, 0, 12000);
-        L2_RANGE = b.comment("Alcance maximo em blocos (Nivel 2)").defineInRange("level2Range", 160, 8, 4096);
         STRIKE_DAMAGE = b.comment("Dano do golpe de kunai ao chegar atras de um inimigo marcado (Nivel 2)")
                 .defineInRange("level2StrikeDamage", 6.0D, 0.0D, 100.0D);
         CROSS_DIMENSION = b.comment("Permite teleportar para marcas em outra dimensao")
-                .define("allowCrossDimension", false);
+                .define("allowCrossDimension", true);
         b.pop();
 
         b.comment("Progressao").push("progression");

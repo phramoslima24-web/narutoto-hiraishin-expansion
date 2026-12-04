@@ -333,11 +333,6 @@ public final class HiraishinAbilities {
             msg(p, "other_dimension");
             return;
         }
-        double range = l2 ? HiraishinConfig.L2_RANGE.get() : HiraishinConfig.L1_RANGE.get();
-        if (sameDim && p.position().distanceTo(targetPos) > range) {
-            msg(p, "too_far", (int) range);
-            return;
-        }
         double cost = l2 ? HiraishinConfig.L2_COST.get() : HiraishinConfig.L1_COST.get();
         if (!free && !NarutotoBridge.hasChakra(p, cost)) {
             msg(p, "no_chakra", (int) cost);
